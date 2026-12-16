@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { hauntings } from '../data'
-import { ArrowRight, Ghost, Sparkles, Star } from './Icons'
+import { ArrowRight, Ghost, Heart, Sparkles, Star } from './Icons'
 
 const VALENTINE_HAUNTINGS = [
   { title: 'The Ghost of Honest Flirting', quote: 'May every “hey” arrive at exactly the right moment and every brave text deserve a smile.', signoff: '— The Ghost of Honest Flirting' },
@@ -9,14 +9,14 @@ const VALENTINE_HAUNTINGS = [
   { title: 'Cupid, Behind the Curtain', quote: 'May love find you in the least awkward way possible. Cupid is trying; please be patient.', signoff: '— Cupid (also filing a complaint)' },
 ]
 
-function GhostArt() {
+function GhostArt({ isValentine }) {
   return (
     <svg viewBox="0 0 180 220" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="ghostBody" x1="0" y1="0" x2="0.4" y2="1">
-          <stop offset="0%" stopColor="#fbffe9" />
-          <stop offset="55%" stopColor="#e8ffd0" />
-          <stop offset="100%" stopColor="#b9e88f" />
+          <stop offset="0%" stopColor={isValentine ? '#fff1f4' : '#fbffe9'} />
+          <stop offset="55%" stopColor={isValentine ? '#ffd5e2' : '#e8ffd0'} />
+          <stop offset="100%" stopColor={isValentine ? '#ff91ac' : '#b9e88f'} />
         </linearGradient>
       </defs>
       <path
@@ -51,7 +51,11 @@ function GhostArt() {
       <ellipse cx="128" cy="103" rx="9" ry="4.6" fill="#ff9e8f" opacity="0.7" />
       <path d="M82 104c5 8 13 8 18 0" fill="none" stroke="#14241c" strokeWidth="3.4" strokeLinecap="round" />
       <path d="M71 120c10 5 29 5 39 0" fill="none" stroke="rgba(32,80,50,.14)" strokeWidth="3" strokeLinecap="round" />
-      <path d="M119 43l2.4 6.2 6.2 2.4-6.2 2.4-2.4 6.2-2.4-6.2-6.2-2.4 6.2-2.4z" fill="#f6c453" opacity="0.9" />
+      {isValentine ? (
+        <path d="M90 140c-9-7-17-13-17-21 0-7 8-10 17-2 9-8 17-5 17 2 0 8-8 14-17 21Z" fill="#e84a78" />
+      ) : (
+        <path d="M119 43l2.4 6.2 6.2 2.4-6.2 2.4-2.4 6.2-2.4-6.2-6.2-2.4 6.2-2.4z" fill="#f6c453" opacity="0.9" />
+      )}
       <path d="M48 61l1.7 4.5 4.5 1.7-4.5 1.7-1.7 4.5-1.7-4.5-4.5-1.7 4.5-1.7z" fill="#f6c453" opacity="0.7" />
     </svg>
   )
@@ -107,7 +111,7 @@ function Cobweb({ className = '' }) {
   )
 }
 
-export default function SpookySection({ recipient, occasion }) {
+export default function SpookySection({ occasion }) {
   const isValentine = occasion === 'valentine'
   const [open, setOpen] = useState(false)
   const [knocking, setKnocking] = useState(false)
@@ -146,41 +150,45 @@ export default function SpookySection({ recipient, occasion }) {
     <section id="spooky" className="spooky section">
       <span className="fog fog-a" aria-hidden="true" />
       <span className="fog fog-b" aria-hidden="true" />
-      <Cobweb className="cobweb-a" />
-      <Cobweb className="cobweb-b" />
+      {!isValentine && <Cobweb className="cobweb-a" />}
+      {!isValentine && <Cobweb className="cobweb-b" />}
 
-      <span className="ghost-eyes eyes-a" aria-hidden="true">
-        <i />
-        <i />
-      </span>
-      <span className="ghost-eyes eyes-b" aria-hidden="true">
-        <i />
-        <i />
-      </span>
-      <span className="ghost-eyes eyes-c" aria-hidden="true">
-        <i />
-        <i />
-      </span>
+      {!isValentine && (
+        <>
+          <span className="ghost-eyes eyes-a" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+          <span className="ghost-eyes eyes-b" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+          <span className="ghost-eyes eyes-c" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+        </>
+      )}
 
       <div className="container">
         <header className="section-head is-center section-head-light reveal">
-          <p className="kicker kicker-lime">
+          <p className={`kicker ${isValentine ? 'kicker-rose' : 'kicker-lime'}`}>
             <span className="kicker-no">{isValentine ? '04' : '03'}</span>
-            Spooky department
+            {isValentine ? 'The love note vault' : 'Spooky department'}
             <span className="kicker-dot">·</span>
             Cozy-creepy
           </p>
           <h2 className="section-title">
-            Okay, now it gets a little <em>spooky.</em>
+            {isValentine ? <>A little magic is <em>behind this door.</em></> : <>Okay, now it gets a little <em>spooky.</em></>}
           </h2>
           <p className="section-intro">
             {isValentine
-              ? 'Nothing too terrifying — just enough romantic suspense to make your heart beat faster. Knock on door 14 and the resident ghost will hand you a love note.'
+              ? 'A secret note is waiting behind door 14. Knock to meet its slightly shy messenger and find out what they want to say.'
               : 'Nothing too terrifying — just enough festive dread to make your cocoa taste like courage. Knock on door 13 and the resident ghost will hand you a haunting.'}
           </p>
           <p className="spooky-disclaimer">
-            <Ghost />
-            Spooky, not traumatising. Probably.
+            <Heart />
+            {isValentine ? 'Sweet, not sappy. Mostly.' : 'Spooky, not traumatising. Probably.'}
           </p>
         </header>
 
@@ -198,7 +206,7 @@ export default function SpookySection({ recipient, occasion }) {
                 <span className="doorway-glow" aria-hidden="true" />
                 {open && (
                   <span className="ghost-wrap" key={`${spiritKey}-${index}`}>
-                    <GhostArt />
+                    <GhostArt isValentine={isValentine} />
                   </span>
                 )}
               </div>
@@ -213,14 +221,15 @@ export default function SpookySection({ recipient, occasion }) {
                 <span className="door-knob" aria-hidden="true" />
                 <span className="door-mail-slot" aria-hidden="true" />
                 <span className="door-sign" aria-hidden="true">
-                  do not enter
-                  <em>unless you brought snacks</em>
+                  {isValentine ? 'love lives here' : 'do not enter'}
+                  <em>{isValentine ? 'knock for a little note' : 'unless you brought snacks'}</em>
                 </span>
               </div>
             </div>
 
             <div className="doormat" aria-hidden="true">
-              go away <span>·</span> just kidding, come in
+              {isValentine ? 'come closer' : 'go away'} <span>·</span>{' '}
+              {isValentine ? 'there is a note for you' : 'just kidding, come in'}
             </div>
 
             <button
@@ -241,12 +250,12 @@ export default function SpookySection({ recipient, occasion }) {
               ) : open ? (
                 <>
                   <Ghost />
-                  Knock for another haunting
+                  {isValentine ? 'Open another love note' : 'Knock for another haunting'}
                 </>
               ) : (
                 <>
                   <Ghost />
-                  Knock three times
+                  {isValentine ? 'Knock for your love note' : 'Knock three times'}
                 </>
               )}
             </button>
@@ -256,7 +265,7 @@ export default function SpookySection({ recipient, occasion }) {
           <aside className="haunt-panel reveal" style={{ '--delay': '120ms' }}>
             <div className="haunt-top">
               <span className="haunt-label">{isValentine ? 'The Valentine ghost’s lovebook' : 'The Christmas ghost’s guestbook'}</span>
-              <span className="spook-level" aria-label="Spook level: 2 out of 5, cozy-creepy">
+              <span className="spook-level" aria-label={isValentine ? 'Surprise level: 2 out of 5' : 'Spook level: 2 out of 5, cozy-creepy'}>
                 <span className="spook-dots" aria-hidden="true">
                   <i className="is-on" />
                   <i className="is-on" />
@@ -264,7 +273,7 @@ export default function SpookySection({ recipient, occasion }) {
                   <i />
                   <i />
                 </span>
-                2/5 cozy-creepy
+                {isValentine ? '2/5 lovely surprises' : '2/5 cozy-creepy'}
               </span>
             </div>
 
@@ -283,11 +292,11 @@ export default function SpookySection({ recipient, occasion }) {
                   <span className="haunt-lock">
                     <Ghost />
                   </span>
-                  <h3>No one’s home. Probably.</h3>
+                  <h3>{isValentine ? 'A note is waiting inside.' : 'No one’s home. Probably.'}</h3>
                   <p>
-                    The door is shut, the ghost is shy, and the hallway is suspiciously quiet.
-                    Knock three times and he’ll share a haunting with you, {recipient}. A friendly
-                    one, we promise. Mostly.
+                    {isValentine
+                      ? 'Someone left a little note here for you. Knock and see what your secret admirer has to say.'
+                      : 'The door is shut, the ghost is shy, and the hallway is suspiciously quiet. Knock three times and he’ll share a haunting. A friendly one, we promise. Mostly.'}
                   </p>
                 </div>
               )}
@@ -295,17 +304,18 @@ export default function SpookySection({ recipient, occasion }) {
 
             <div className="haunt-foot">
               <p className="haunt-whisper">
-                “Last night I heard footsteps upstairs. I live in a bungalow. It was the ghost,
-                looking for the tape.”
+                {isValentine
+                  ? '“Somewhere between the first hello and the last goodbye, you became my favourite person.”'
+                  : '“Last night I heard footsteps upstairs. I live in a bungalow. It was the ghost, looking for the tape.”'}
               </p>
               <div className="haunt-foot-row">
                 <span className="haunt-stamp">
                   <Star />
-                  Approved by ghosts
+                  {isValentine ? 'Approved by Cupid' : 'Approved by ghosts'}
                 </span>
                 {open && (
                   <button type="button" className="text-btn" onClick={knock}>
-                    Summon another
+                    {isValentine ? 'Open another note' : 'Summon another'}
                     <ArrowRight />
                   </button>
                 )}

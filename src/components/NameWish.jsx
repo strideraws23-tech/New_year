@@ -1,62 +1,23 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { romanticWishes, valentineWishes } from "../data";
-import { ArrowLeft, Heart, Refresh, Sparkles } from "./Icons";
-
-const MAX_NAME = 26;
-
-const cleanName = (value) =>
-  value.replace(/\s+/g, " ").trim().slice(0, MAX_NAME);
+import { useRef, useState } from 'react'
+import { romanticWishes, valentineWishes } from '../data'
+import { Heart, Refresh, Sparkles } from './Icons'
 
 export default function NameWish({ onCelebrate, occasion }) {
-  const [draft, setDraft] = useState("");
-  const [person, setPerson] = useState("");
-  const [wishIndex, setWishIndex] = useState(0);
-  const [focusOnEdit, setFocusOnEdit] = useState(false);
-  const inputRef = useRef(null);
-  const lastIndex = useRef(-1);
-  const inputId = useId();
-  const wishes = occasion === "valentine" ? valentineWishes : romanticWishes;
-
-  useEffect(() => {
-    if (focusOnEdit && inputRef.current) {
-      inputRef.current.focus();
-      setFocusOnEdit(false);
-    }
-  }, [focusOnEdit]);
-
-  const drawWish = () => {
-    let next = Math.floor(Math.random() * wishes.length);
-    if (wishes.length > 1 && next === lastIndex.current) {
-      next = (next + 1) % wishes.length;
-    }
-    lastIndex.current = next;
-    setWishIndex(next);
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const cleaned = cleanName(draft);
-    if (!cleaned) {
-      inputRef.current?.focus();
-      return;
-    }
-    setDraft(cleaned);
-    setPerson(cleaned);
-    drawWish();
-    onCelebrate?.();
-  };
+  const [wishIndex, setWishIndex] = useState(0)
+  const lastIndex = useRef(0)
+  const isValentine = occasion === 'valentine'
+  const wishes = isValentine ? valentineWishes : romanticWishes
+  const wish = wishes[wishIndex]
 
   const anotherWish = () => {
-    drawWish();
-    onCelebrate?.();
-  };
-
-  const changeName = () => {
-    setPerson("");
-    setFocusOnEdit(true);
-  };
-
-  const wish = wishes[wishIndex];
+    let nextIndex = Math.floor(Math.random() * wishes.length)
+    if (wishes.length > 1 && nextIndex === lastIndex.current) {
+      nextIndex = (nextIndex + 1) % wishes.length
+    }
+    lastIndex.current = nextIndex
+    setWishIndex(nextIndex)
+    onCelebrate?.()
+  }
 
   return (
     <div className="namewish reveal">
@@ -67,15 +28,13 @@ export default function NameWish({ onCelebrate, occasion }) {
         <div className="namewish-head-copy">
           <p className="namewish-kicker">
             <Sparkles />
-            The name game
+            A name-free note
           </p>
           <h3 className="namewish-title">
-            Who should this wish be <em>for?</em>
+            All the feeling, <em>no names needed.</em>
           </h3>
           <p className="namewish-copy">
-            {occasion === "valentine"
-              ? "Type their name for a Valentine wish with Hindi/Hinglish romance, shayari, or a playful punchline — made just for them."
-              : "Type their name and I’ll write something sweet, a little romantic, and completely theirs. No account, no email — just a name and a bit of mush."}
+            A little message from the heart for whoever makes your days brighter.
           </p>
         </div>
 
@@ -84,68 +43,26 @@ export default function NameWish({ onCelebrate, occasion }) {
         </span>
       </div>
 
-      {person ? (
-        <div
-          className="namewish-result"
-          key={`${person}-${wishIndex}`}
-          role="status"
-          aria-live="polite"
-        >
-          <p className="namewish-for">A wish, written just for</p>
-          <h4 className="namewish-name">{person}</h4>
-          <blockquote className="namewish-quote">
-            {wish.text.replace(/\{name\}/g, person)}
-          </blockquote>
-          <p className="namewish-tag">— {wish.tag}</p>
+      <div
+        className="namewish-result"
+        key={wishIndex}
+        role="status"
+        aria-live="polite"
+      >
+        <p className="namewish-for">{isValentine ? 'A Valentine wish' : 'A holiday wish'}</p>
+        <h4 className="namewish-name">Just for you</h4>
+        <blockquote className="namewish-quote">
+          {wish.text.replace(/\{name\}/g, 'my love')}
+        </blockquote>
+        <p className="namewish-tag">— {wish.tag}</p>
 
-          <div className="namewish-actions">
-            <button type="button" className="btn btn-ink" onClick={anotherWish}>
-              <Refresh />
-              Another wish
-            </button>
-            <button
-              type="button"
-              className="btn namewish-change"
-              onClick={changeName}
-            >
-              <ArrowLeft />
-              Change the name
-            </button>
-          </div>
+        <div className="namewish-actions">
+          <button type="button" className="btn btn-ink" onClick={anotherWish}>
+            <Refresh />
+            Another wish
+          </button>
         </div>
-      ) : (
-        <>
-          <form className="namewish-form" onSubmit={handleSubmit}>
-            <div className="namewish-field">
-              <label className="namewish-label" htmlFor={inputId}>
-                Their name
-              </label>
-              <input
-                ref={inputRef}
-                id={inputId}
-                className="namewish-input"
-                type="text"
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                placeholder="e.g. Vedika"
-                maxLength={MAX_NAME}
-                autoComplete="off"
-                spellCheck="false"
-                required
-              />
-            </div>
-            <button type="submit" className="btn btn-ink">
-              <Heart />
-              Write the wish
-            </button>
-          </form>
-          <p className="namewish-hint">
-            {occasion === "valentine"
-              ? "Dil se sweet, thoda funny, and only slightly over the top."
-              : "Sweet, romantic, and only slightly over the top."}
-          </p>
-        </>
-      )}
+      </div>
     </div>
-  );
+  )
 }

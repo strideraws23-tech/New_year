@@ -12,12 +12,11 @@ export default function Nav({ active, progress, occasion }) {
   const isValentine = occasion === 'valentine'
   const links = isValentine
     ? [
-        { id: 'valentine', no: '01', label: 'Love Desk' },
-        { id: 'funny', no: '02', label: 'Cheer' },
-        { id: 'mystery', no: '03', label: 'Mystery' },
-        { id: 'spooky', no: '04', label: 'Spooks' },
-        { id: 'shayari', no: '05', label: 'Shayari' },
-        { id: 'wish', no: '06', label: 'Wishes' },
+        { id: 'valentine', no: '01', label: 'Games' },
+        { id: 'mystery', no: '02', label: 'Mystery' },
+        { id: 'spooky', no: '03', label: 'Love notes' },
+        { id: 'shayari', no: '04', label: 'Poems' },
+        { id: 'wish', no: '05', label: 'Love letter' },
       ]
     : LINKS
 
@@ -32,13 +31,17 @@ export default function Nav({ active, progress, occasion }) {
           <a
             href="#top"
             className="brand"
-            aria-label={`${isValentine ? 'Valentine and Mysterious' : 'Merry and Mysterious'} — back to top`}
+            aria-label={`${isValentine ? 'Valentine love story' : 'Merry and Mysterious'} — back to top`}
           >
             <span className="brand-mark">
               <Star />
             </span>
             <span className="brand-text">
-              {isValentine ? 'valentine' : 'merry'} <em>&amp;</em> mysterious
+              {isValentine ? (
+                <>our <em>love story</em></>
+              ) : (
+                <>merry <em>&amp;</em> mysterious</>
+              )}
             </span>
           </a>
 

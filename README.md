@@ -1,11 +1,11 @@
 # Merry & Mysterious
 
-A personal Christmas and New Year card built as a small narrative website. It has five rooms: festive nonsense, a cookie-thief mystery, a cozy-creepy haunting, a shayari corner, and the genuinely heartfelt wishes.
+A shareable Christmas and New Year card built as a small narrative website. It has five rooms: festive nonsense, a cookie-thief mystery, a cozy-creepy haunting, a shayari corner, and heartfelt wishes.
 
 The same experience can be switched to a Valentine theme by opening:
 
 ```text
-http://localhost:5173/?occasion=valentine&to=Alex&from=Sam
+http://localhost:5173/?occasion=valentine
 ```
 
 ## Run it
@@ -24,24 +24,16 @@ npm run build
 npm run preview
 ```
 
-## Make it personal
+## Share without names
 
-Edit `src/config.js`:
-
-```js
-export const siteConfig = {
-  recipient: 'Bestie',
-  sender: 'Your Favourite Human',
-}
-```
-
-You can also personalize it from the URL without changing any files:
+The site is intentionally name-free. The occasion can be selected in the URL:
 
 ```text
-http://localhost:5173/?to=Alex&from=Sam
+http://localhost:5173/
+http://localhost:5173/?occasion=valentine
 ```
 
-The recipient appears in the hero, globe plaque, mystery, ghost, shayari dedication, wishes, and letter. The sender signs the letter and footer.
+Names in URL parameters are removed from the address bar and are not displayed.
 
 ## What is inside
 
@@ -49,7 +41,7 @@ The recipient appears in the hero, globe plaque, mystery, ghost, shayari dedicat
 - **Mystery** — a three-suspect cookie case with clues, wrong-accusation feedback, and confetti when you catch the culprit.
 - **Spooks** — a haunted door, a friendly ghost, and five cozy-creepy hauntings.
 - **Shayari** — romantic, cute, wishing, and majak-udana shayari in a four-mood switcher with a surprise button.
-- **Wishes** — a name-driven sweet-and-romantic wish generator, a quote carousel, a personal letter, a make-a-wish button, forever coupons, and a signable bestie attachment certificate.
+- **Wishes** — a name-free wish generator, a quote carousel, a personal letter, a make-a-wish button, forever coupons, and a signable bestie attachment certificate.
 
 ## Styling notes
 

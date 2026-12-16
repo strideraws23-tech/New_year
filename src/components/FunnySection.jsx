@@ -5,12 +5,12 @@ const MOODS = [
   {
     id: 'chai',
     label: 'Chai break',
-    message: (recipient) => `${recipient} ke liye chai lao — ab duniya ke saare problems 7% manageable lagne wale hain.`,
+    message: () => 'Bring out the tea — suddenly, every problem feels 7% more manageable.',
   },
   {
     id: 'drama',
     label: 'Full drama',
-    message: (recipient) => `${recipient} ki life ka background music ready hai. Bas ek slow-motion entry baaki hai.`,
+    message: () => 'The dramatic soundtrack is ready. All that is missing is a slow-motion entrance.',
   },
   {
     id: 'foodie',
@@ -20,7 +20,7 @@ const MOODS = [
   {
     id: 'nap',
     label: 'Nap please',
-    message: (recipient) => `${recipient} ka status: blanket ke neeche, duniya se thoda sa unavailable.`,
+    message: () => 'Current status: under a blanket and temporarily unavailable to the world.',
   },
 ]
 
@@ -45,7 +45,7 @@ const QUIZ_QUESTIONS = [
   },
 ]
 
-export default function FunnySection({ occasion, recipient = 'Vedika' }) {
+export default function FunnySection({ occasion }) {
   const isValentine = occasion === 'valentine'
   const [moodId, setMoodId] = useState('')
   const [questionIndex, setQuestionIndex] = useState(0)
@@ -106,7 +106,7 @@ export default function FunnySection({ occasion, recipient = 'Vedika' }) {
               <span className="mini-game-icon" aria-hidden="true"><Heart /></span>
             </div>
 
-            <p className="mini-game-prompt">Apna vibe chuno, {recipient} ke liye ek prediction ready hai:</p>
+            <p className="mini-game-prompt">Choose your vibe and reveal a little prediction:</p>
 
             <div className="mood-options" role="group" aria-label="Choose today's mood">
               {MOODS.map((item) => (
@@ -126,7 +126,7 @@ export default function FunnySection({ occasion, recipient = 'Vedika' }) {
               {mood ? (
                 <>
                   <span className="mood-result-label">Aaj ka forecast · {mood.label}</span>
-                  <p>{mood.message(recipient)}</p>
+                  <p>{mood.message()}</p>
                 </>
               ) : (
                 <p className="mood-placeholder">Mood select karo — dil ki weather report abhi aati hai.</p>

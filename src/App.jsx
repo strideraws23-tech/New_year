@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import BackgroundMusic from './components/BackgroundMusic'
 import Confetti from './components/Confetti'
 import Footer from './components/Footer'
 import FunnySection from './components/FunnySection'
@@ -17,7 +18,7 @@ const SECTION_IDS = ['valentine', 'funny', 'mystery', 'spooky', 'shayari', 'wish
 
 function App() {
   const [personalization] = useState(getPersonalization)
-  const { recipient, sender, occasion } = personalization
+  const { occasion } = personalization
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState('')
   const [burstId, setBurstId] = useState(0)
@@ -27,11 +28,22 @@ function App() {
   }
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (!params.has('to') && !params.has('from')) return
+
+    params.delete('to')
+    params.delete('from')
+    const query = params.toString()
+    const cleanUrl = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
+    window.history.replaceState(window.history.state, '', cleanUrl)
+  }, [])
+
+  useEffect(() => {
     document.title =
       occasion === 'valentine'
-        ? `Happy Valentine’s Day, ${recipient} ♥`
-        : `Merry Christmas & Happy New Year, ${recipient} ✨`
-  }, [recipient, occasion])
+        ? 'Happy Valentine’s Day ♥'
+        : 'Merry Christmas & Happy New Year ✨'
+  }, [occasion])
 
   useEffect(() => {
     let frame = 0
@@ -99,24 +111,25 @@ function App() {
       <Nav active={active} progress={progress} occasion={occasion} />
 
       <main>
-        <Hero recipient={recipient} occasion={occasion} />
+        <Hero occasion={occasion} />
         <Marquee occasion={occasion} />
         {occasion === 'valentine' && (
-          <ValentineSection recipient={recipient} sender={sender} onCelebrate={celebrate} />
+          <ValentineSection />
         )}
-        <FunnySection occasion={occasion} recipient={recipient} />
-        <MysterySection recipient={recipient} occasion={occasion} onCelebrate={celebrate} />
-        <SpookySection recipient={recipient} occasion={occasion} />
-        <ShayariSection recipient={recipient} occasion={occasion} />
+        {occasion === 'valentine' ? null : (
+          <FunnySection occasion={occasion} />
+        )}
+        <MysterySection occasion={occasion} onCelebrate={celebrate} />
+        <SpookySection occasion={occasion} />
+        <ShayariSection occasion={occasion} />
         <WishesSection
-          recipient={recipient}
-          sender={sender}
           occasion={occasion}
           onCelebrate={celebrate}
         />
       </main>
 
-      <Footer recipient={recipient} sender={sender} occasion={occasion} />
+      <Footer occasion={occasion} />
+      <BackgroundMusic occasion={occasion} />
 
       {burstId > 0 && <Confetti key={burstId} burstId={burstId} />}
     </div>

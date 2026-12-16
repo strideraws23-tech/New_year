@@ -25,9 +25,9 @@ function Pine({ x, y, scale = 1 }) {
   )
 }
 
-export default function SnowGlobe({ recipient, occasion }) {
+export default function SnowGlobe({ occasion }) {
   const isValentine = occasion === 'valentine'
-  const plaqueLabel = `for ${recipient}`
+  const plaqueLabel = 'for you'
   const plaqueSize = Math.max(9.5, Math.min(21, 150 / (plaqueLabel.length * 0.54)))
 
   return (

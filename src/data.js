@@ -212,7 +212,7 @@ export const romanticWishes = [
     tag: "A soft wish",
   },
   {
-    text: "I don’t need a star to wish on, {name}. Your name does the job just fine.",
+    text: "I don’t need a star to wish on, {name}. Loving you is wish enough.",
     tag: "Short & sincere",
   },
   {
@@ -275,20 +275,20 @@ export const valentineWishes = [
     tag: "Sweet & sincere",
   },
   {
-    text: "{name}, tumhari muskaan dekh kar dil toh khush hota hi hai — mera phone bhi bina wajah unlock ho jaata hai.",
-    tag: "Dil ka notification",
+    text: "{name}, your smile makes my heart happy — and somehow I keep unlocking my phone just to see it again.",
+    tag: "My favourite notification",
   },
   {
-    text: "Rab kare tumhari har wish poori ho, {name} — bas meri fries churaane ki aadat ko pyaar se bardasht karna.",
-    tag: "Fries ke saath pyaar",
+    text: "May every wish of yours come true, {name} — and may you lovingly tolerate my habit of stealing your fries.",
+    tag: "Love, with extra fries",
   },
   {
-    text: "Arz kiya hai, {name}: tum paas ho toh har din kamaal hai; tum online ho par reply na do, toh Valentine bhi sawaal hai.",
-    tag: "Seen-zoned shayari",
+    text: "A little verse, {name}: every day is wonderful with you near; when you are online and do not reply, even Valentine’s Day feels unclear.",
+    tag: "A message, please",
   },
   {
-    text: "{name}, tum meri favourite love story ho — aur meri favourite snack bhi share kar do toh ending aur achhi hogi.",
-    tag: "Pyaar aur snacks",
+    text: "{name}, you are my favourite love story — and sharing your favourite snack would make the ending even better.",
+    tag: "Love and snacks",
   },
 ];
 
@@ -519,7 +519,7 @@ export const loveBubbles = [
     icon: "heart",
     tone: "rose",
     title: "Certified Heart-Melter",
-    text: "Somewhere between your laugh and your “I’m fine” face, you became {recipient}: officially impossible to replace. Them’s the rules.",
+    text: "Somewhere between your laugh and your “I’m fine” face, you became someone special: officially impossible to replace. Them’s the rules.",
   },
   {
     id: "villain-laugh",
@@ -593,5 +593,5 @@ export const goldenSurprise = {
   icon: "gift",
   tone: "gold",
   title: "You Found the Golden Bubble",
-  text: "You popped every single one — of course you did. Here’s what the bubbles were guarding all along: I’m really, really glad you exist, {recipient}. Merry Christmas and a very happy New Year. Now come collect that hug in person. — {sender}",
+  text: "You popped every single one — of course you did. Here’s what the bubbles were guarding all along: I’m really, really glad you’re here. Merry Christmas and a very happy New Year. Now come collect that hug in person. — With love",
 };
