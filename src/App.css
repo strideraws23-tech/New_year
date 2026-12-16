@@ -95,11 +95,23 @@ body::after {
 }
 
 .app-valentine {
+  --ink: #321226;
+  --ink-deep: #190a15;
+  --ink-soft: #51233d;
+  --cream: #fff0f4;
+  --cream-2: #f4dce4;
+  --paper: #fff8f9;
   --gold: #ffb3c7;
   --gold-bright: #ffd5e2;
   --coral: #e84a78;
   --coral-soft: #ff91ac;
   --red: #a81f4a;
+  --pine: #a83e65;
+  --pine-deep: #722342;
+  --mint: #ffc0d2;
+  --mint-bright: #ffb3c7;
+  --lilac: #efb4d2;
+  --plum: #361226;
   --wine: #351020;
 }
 
@@ -4124,197 +4136,237 @@ section[id] {
   margin: clamp(42px, 6vw, 64px) auto 0;
 }
 
-.date-card,
-.love-note-card {
+.game-card {
   border-radius: 24px;
-}
-
-.date-card {
-  display: flex;
-  flex-direction: column;
   padding: clamp(22px, 3vw, 34px);
   background: rgba(255, 250, 240, 0.94);
   color: var(--ink);
   box-shadow: 0 24px 70px rgba(24, 7, 18, 0.24);
 }
 
-.date-card-head,
-.love-note-head,
-.love-note-actions {
+.game-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.date-count {
-  color: rgba(11, 20, 36, 0.5);
+.game-heading > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--red);
+}
+
+.game-number,
+.question-count {
+  color: var(--red);
   font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.game-card h3 {
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.08;
+}
+
+.game-intro {
+  margin-top: 12px;
+  color: rgba(11, 20, 36, 0.68);
+  line-height: 1.6;
+}
+
+.mood-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.mood-option,
+.quiz-answer {
+  min-height: 48px;
+  border: 1px solid rgba(168, 31, 74, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.64);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mood-option {
+  padding: 11px 14px;
+}
+
+.mood-option:hover,
+.quiz-answer:not(:disabled):hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.mood-option.is-selected {
+  border-color: var(--red);
+  background: #f9dce5;
+  color: #741937;
+}
+
+.mood-result {
+  min-height: 74px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(168, 31, 74, 0.08);
+  color: #741937;
+  line-height: 1.55;
+}
+
+.mood-result svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.game-footnote {
+  margin-top: 16px;
+  color: rgba(11, 20, 36, 0.55);
+  font-size: 0.78rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.quiz-score {
+  display: grid;
+  min-width: 52px;
+  justify-items: center;
+  color: var(--red);
+}
+
+.quiz-score strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.quiz-score small {
+  font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.date-ticket {
-  min-height: 260px;
-  display: grid;
-  align-content: center;
-  margin: 24px 0;
-  padding: 28px;
-  border: 1px dashed rgba(168, 31, 74, 0.28);
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(255, 179, 199, 0.25), rgba(255, 250, 240, 0.7));
-  text-align: center;
-  animation: date-in 0.35s ease both;
+.quiz-question {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(168, 31, 74, 0.08);
 }
 
-@keyframes date-in {
-  from { opacity: 0; transform: translateY(8px) rotate(-0.5deg); }
-  to { opacity: 1; transform: translateY(0) rotate(0); }
+.quiz-question p {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.35;
 }
 
-.date-ticket-icon {
+.quiz-answers {
   display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.quiz-answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.quiz-answer > span {
+  display: grid;
+  flex: none;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 18px;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
-  background: var(--red);
-  color: var(--cream);
-}
-
-.date-ticket-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.date-ticket h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.55rem, 3vw, 2.2rem);
-  line-height: 1.05;
-}
-
-.date-ticket p {
-  margin-top: 12px;
-  color: rgba(11, 20, 36, 0.68);
-  line-height: 1.65;
-}
-
-.date-button {
-  width: 100%;
-  margin-top: auto;
-  justify-content: center;
-}
-
-.love-note-card {
-  position: relative;
-  padding: clamp(26px, 4vw, 42px);
-  background: #fff7eb;
-  color: var(--ink);
-  box-shadow: 0 24px 70px rgba(24, 7, 18, 0.24);
-}
-
-.love-note-stars {
-  display: flex;
-  gap: 5px;
+  background: rgba(168, 31, 74, 0.1);
   color: var(--red);
 }
 
-.love-note-stars svg {
-  width: 16px;
-  height: 16px;
+.quiz-answer:disabled {
+  cursor: default;
+  opacity: 0.74;
 }
 
-.love-note {
-  min-height: 230px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin: 22px 0;
-  padding: 12px clamp(8px, 4vw, 30px);
-  animation: date-in 0.35s ease both;
+.quiz-answer.is-correct {
+  border-color: #3e8b65;
+  background: #e4f2e8;
+  opacity: 1;
 }
 
-.love-note p {
-  color: var(--red);
-  font-family: var(--font-hand);
-  font-size: 1.35rem;
-  transform: rotate(-1deg);
+.quiz-answer.is-incorrect {
+  border-color: #c04a5c;
+  background: #f9e3e5;
+  opacity: 1;
 }
 
-.love-note blockquote {
+.quiz-skip,
+.quiz-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 16px;
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
-  font-style: italic;
-  line-height: 1.2;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: #741937;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
 }
 
-.love-note-actions .btn {
-  flex: 1;
-  justify-content: center;
+.quiz-skip:hover,
+.quiz-retry:hover {
+  text-decoration: underline;
 }
 
-.love-note-card .btn-ghost {
-  border-color: rgba(11, 20, 36, 0.18);
-  color: var(--ink);
+.quiz-retry svg {
+  width: 17px;
+  height: 17px;
 }
 
-.promise-note {
-  margin-top: 16px;
-  color: var(--red);
-  font-family: var(--font-hand);
-  font-size: 1.08rem;
-  text-align: center;
+.quiz-feedback {
+  margin-top: 14px;
+  color: #741937;
+  line-height: 1.55;
+}
+
+.quiz-feedback .quiz-retry {
+  margin-top: 6px;
 }
 
 @media (max-width: 760px) {
   .valentine-grid {
     grid-template-columns: 1fr;
   }
-
-  .date-ticket {
-    min-height: 220px;
-  }
-
-  .love-note {
-    min-height: 200px;
-  }
 }
 
-@media (max-width: 520px) {
-  .love-note-actions {
-    align-items: stretch;
-    flex-direction: column;
+@media (max-width: 420px) {
+  .mood-options {
+    grid-template-columns: 1fr;
   }
-
-  .tape-love-left {
-    left: -10px;
-  }
-
-  .tape-love-right {
-    right: -10px;
-  }
-}
-
-.tape-love-left,
-.tape-love-right {
-  position: absolute;
-  top: -10px;
-  width: 92px;
-  height: 26px;
-  background: rgba(255, 179, 199, 0.62);
-}
-
-.tape-love-left {
-  left: -24px;
-  transform: rotate(-8deg);
-}
-
-.tape-love-right {
-  right: -24px;
-  transform: rotate(8deg);
 }
 
 /* ---------- Room 05 — Wishes ---------- */
@@ -7181,6 +7233,357 @@ section[id] {
   .marquee-track,
   .footer-marquee-track {
     animation: none !important;
+  }
+}
+
+/* A distinct Valentine palette and atmosphere across every room. */
+.app-valentine .hero {
+  background:
+    radial-gradient(circle at 74% 28%, rgba(232, 74, 120, 0.3), transparent 34%),
+    radial-gradient(circle at 14% 82%, rgba(255, 179, 199, 0.18), transparent 38%),
+    linear-gradient(155deg, #1d0a19 0%, #43152e 55%, #240b1e 100%);
+}
+
+.app-valentine .hero-aurora-a {
+  background: radial-gradient(circle, rgba(255, 128, 164, 0.55), transparent 68%);
+}
+
+.app-valentine .hero-aurora-b {
+  background: radial-gradient(circle, rgba(176, 75, 132, 0.5), transparent 68%);
+}
+
+.app-valentine .hero-aurora-c {
+  background: radial-gradient(circle, rgba(255, 154, 183, 0.4), transparent 68%);
+}
+
+.app-valentine .hero-hills {
+  display: none;
+}
+
+.app-valentine .hero-sticker {
+  border-color: #3a1328;
+  background: #d83a70;
+  box-shadow: 5px 5px 0 #3a1328;
+}
+
+.app-valentine .hero-sticker-inner em {
+  color: #ffe0e9;
+}
+
+.app-valentine .marquee {
+  border-color: #4a1732;
+  background: #ffcedc;
+  color: #4a1732;
+}
+
+.app-valentine .valentine {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 145, 172, 0.24), transparent 30%),
+    radial-gradient(circle at 82% 70%, rgba(255, 213, 226, 0.13), transparent 28%),
+    linear-gradient(145deg, #46132d 0%, #711e48 48%, #321024 100%);
+}
+
+.app-valentine .mystery {
+  background:
+    radial-gradient(circle at 84% 0%, rgba(239, 125, 171, 0.22), transparent 38%),
+    radial-gradient(circle at 9% 90%, rgba(255, 179, 199, 0.12), transparent 40%),
+    linear-gradient(160deg, #301024 0%, #210d1c 60%, #351226 100%);
+}
+
+.app-valentine .mystery-orb {
+  background: rgba(232, 74, 120, 0.42);
+}
+
+.app-valentine .mystery-star {
+  color: rgba(255, 179, 199, 0.78);
+}
+
+.app-valentine .case-bar,
+.app-valentine .suspect {
+  border-color: rgba(255, 179, 199, 0.2);
+}
+
+.app-valentine .suspect:hover:not(:disabled) {
+  border-color: rgba(255, 179, 199, 0.62);
+}
+
+.app-valentine .valentine-suspect-art {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 179, 199, 0.25), transparent 56%),
+    linear-gradient(145deg, #51203a, #2d1426);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.app-valentine .valentine-case-heart {
+  width: 84px;
+  height: 84px;
+  color: #e84a78;
+}
+
+.app-valentine .suspect.is-caught,
+.app-valentine .verdict.is-solved {
+  border-color: rgba(255, 179, 199, 0.65);
+  background: linear-gradient(145deg, rgba(232, 74, 120, 0.2), rgba(255, 179, 199, 0.06));
+  box-shadow: 0 0 0 2px rgba(255, 179, 199, 0.13), 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+.app-valentine .verdict-stamp,
+.app-valentine .stamp-right {
+  color: #ffb3c7;
+  box-shadow: 0 0 20px rgba(255, 179, 199, 0.2);
+}
+
+.app-valentine .verdict-wish {
+  border-color: rgba(255, 179, 199, 0.3);
+}
+
+.app-valentine .spooky {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(206, 75, 123, 0.25), transparent 50%),
+    radial-gradient(ellipse at 15% 100%, rgba(255, 145, 172, 0.11), transparent 40%),
+    linear-gradient(170deg, #260e20 0%, #1d0b19 55%, #2f1024 100%);
+}
+
+.app-valentine .fog-a,
+.app-valentine .fog-b {
+  background: #9c315e;
+}
+
+.app-valentine .cobweb,
+.app-valentine .ghost-eyes {
+  display: none;
+}
+
+.app-valentine .door-scene::before {
+  background: linear-gradient(160deg, #56203b, #321329);
+}
+
+.app-valentine .doorway {
+  background: radial-gradient(ellipse at 50% 62%, #ffb3c7 0%, #a83e65 25%, #51203d 55%, #210d1c 82%);
+}
+
+.app-valentine .doorway::after {
+  background: radial-gradient(circle at 50% 100%, rgba(255, 179, 199, 0.24), transparent 52%);
+}
+
+.app-valentine .doorway-glow {
+  background: radial-gradient(circle, rgba(255, 179, 199, 0.48), transparent 65%);
+}
+
+.app-valentine .door-leaf {
+  border-color: #341226;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 12px),
+    linear-gradient(100deg, #58203b 0%, #83304f 30%, #632540 55%, #91415d 78%, #42162e 100%);
+}
+
+.app-valentine .door-number {
+  color: #ffd5e2;
+}
+
+.app-valentine .door-knocker,
+.app-valentine .door-knob {
+  border-color: #e88aa8;
+  background: radial-gradient(circle at 35% 30%, #ffe6ed, #ce4a78 72%);
+}
+
+.app-valentine .door-knocker::after {
+  background: #ce4a78;
+}
+
+.app-valentine .door-mail-slot {
+  background: #351226;
+}
+
+.app-valentine .door-sign {
+  background: #ffe2e9;
+  color: #4a1732;
+}
+
+.app-valentine .candle {
+  background: linear-gradient(90deg, #d48da4, #fff0f4 45%, #db9ab0);
+}
+
+.app-valentine .candle-flame {
+  background: radial-gradient(circle at 50% 72%, #fff0f4 0%, #ff91ac 38%, #e84a78 70%, transparent 100%);
+  filter: drop-shadow(0 0 10px rgba(232, 74, 120, 0.7));
+}
+
+.app-valentine .ghost-wrap {
+  filter: drop-shadow(0 0 24px rgba(255, 145, 172, 0.45));
+}
+
+.app-valentine .doormat {
+  border-color: rgba(255, 179, 199, 0.18);
+  background: linear-gradient(180deg, #51203a, #301326);
+  color: #ffd5e2;
+}
+
+.app-valentine .knock-btn {
+  background: #ffb3c7;
+  color: #351226;
+}
+
+.app-valentine .knock-dots i {
+  background: #351226;
+}
+
+.app-valentine .haunt-panel {
+  border-color: rgba(255, 179, 199, 0.25);
+  background: linear-gradient(165deg, rgba(77, 29, 55, 0.92), rgba(34, 13, 29, 0.9));
+}
+
+.app-valentine .haunt-panel::before {
+  border-color: rgba(255, 179, 199, 0.12);
+}
+
+.app-valentine .haunt-label,
+.app-valentine .spook-level,
+.app-valentine .spook-dots i.is-on {
+  color: #ffb3c7;
+}
+
+.app-valentine .shayari {
+  background:
+    radial-gradient(circle at 78% 2%, rgba(232, 74, 120, 0.25), transparent 38%),
+    radial-gradient(circle at 10% 62%, rgba(255, 179, 199, 0.11), transparent 40%),
+    linear-gradient(160deg, #381127 0%, #4a1631 52%, #260d20 100%);
+}
+
+.app-valentine .wishes {
+  background:
+    radial-gradient(circle at 80% 5%, rgba(255, 145, 172, 0.24), transparent 42%),
+    radial-gradient(circle at 8% 50%, rgba(232, 74, 120, 0.18), transparent 38%),
+    linear-gradient(160deg, #42142d 0%, #5b1a3b 48%, #2c1025 100%);
+}
+
+.app-valentine .footer {
+  background: linear-gradient(160deg, #210c1c, #371126 58%, #1b0916);
+}
+
+.app-valentine .footer-marquee {
+  background: #ffcedc;
+  color: #4a1732;
+}
+
+.music-control {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 105;
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+}
+
+.music-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid rgba(247, 238, 223, 0.3);
+  border-radius: 999px;
+  background: rgba(8, 15, 28, 0.88);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.music-button:hover {
+  border-color: var(--gold);
+  background: rgba(24, 21, 38, 0.96);
+  transform: translateY(-2px);
+}
+
+.music-button.is-playing {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 179, 199, 0.12), 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.music-symbol {
+  color: var(--gold);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.app-valentine .music-button {
+  border-color: rgba(255, 179, 199, 0.4);
+  background: rgba(49, 16, 37, 0.92);
+}
+
+.app-valentine .music-button:hover,
+.app-valentine .music-button.is-playing {
+  border-color: #ffb3c7;
+  box-shadow: 0 0 0 3px rgba(255, 179, 199, 0.16), 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.music-error {
+  max-width: 260px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 145, 172, 0.35);
+  border-radius: 12px;
+  background: rgba(25, 10, 21, 0.94);
+  color: #fff0f4;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.music-instruments {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 179, 199, 0.25);
+  border-radius: 999px;
+  background: rgba(49, 16, 37, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+.music-instrument {
+  min-width: 62px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 240, 244, 0.7);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.music-instrument:hover {
+  color: #fff0f4;
+}
+
+.music-instrument.is-selected {
+  background: #ffb3c7;
+  color: #351226;
+}
+
+@media (max-width: 520px) {
+  .music-control {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .music-button {
+    min-height: 42px;
+    padding: 9px 13px;
   }
 }
 

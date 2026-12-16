@@ -27,11 +27,11 @@ export default function Marquee({ occasion }) {
   const items =
     occasion === 'valentine'
       ? [
-          'cute confessions',
-          'a little romance',
-          'thodi si shayari',
-          'genuinely heartfelt',
-          'zero pretence',
+          'made for you',
+          'secret admirer',
+          'love notes',
+          'poems & promises',
+          'all my heart',
           'extra hugs',
         ]
       : ITEMS
@@ -39,7 +39,11 @@ export default function Marquee({ occasion }) {
   return (
     <div
       className="marquee"
-      aria-label="Funny, mysterious, mildly spooky, a little shayari, genuinely heartfelt"
+      aria-label={
+        occasion === 'valentine'
+          ? 'Made for you, secret admirer, love notes, poems and promises'
+          : 'Funny, mysterious, mildly spooky, a little shayari, genuinely heartfelt'
+      }
     >
       <div className="marquee-track">
         <MarqueeGroup items={items} />

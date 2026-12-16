@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { shayariCategories, valentineWishShayari } from '../data'
+import { shayariCategories } from '../data'
 import { ArrowLeft, ArrowRight, Heart, Moon, Smile, Sparkles, Star } from './Icons'
 
 const MOOD_ICONS = {
@@ -9,15 +9,81 @@ const MOOD_ICONS = {
   majak: Smile,
 }
 
+const VALENTINE_CATEGORIES = [
+  {
+    id: 'romantic',
+    label: 'Romantic',
+    tagline: 'dil ki sabse sachchi baat',
+    tone: 'rose',
+    pieces: [
+      {
+        lines: ['Tere saath chalun toh har raah aasaan lage,', 'Teri hansi se meri shaam roshan lage,', 'Tu paas ho toh har pal tyohaar lage.'],
+        translation: 'With you beside me, every road feels easier and every evening brighter.',
+      },
+      {
+        lines: ['Chaand se kya maangoon, jab tu mere paas hai,', 'Meri har dua mein bas tera ehsaas hai,', 'Tu muskura de — meri duniya khaas hai.'],
+        translation: 'When you are here, every wish already feels answered.',
+      },
+    ],
+  },
+  {
+    id: 'cute',
+    label: 'Sweet',
+    tagline: 'chhoti baatein, sachcha pyaar',
+    tone: 'cute',
+    pieces: [
+      {
+        lines: ['Teri chhoti-si muskaan mein,', 'Mere din bhar ka sukoon mile,', 'Tu saath rahe toh har mausam,', 'Mujhe apna-sa lage.'],
+        translation: 'Your little smile makes every day feel a little more like home.',
+      },
+      {
+        lines: ['Chai ki pyaali, baarish ki shaam,', 'Tera saath aur dheemi-si baat,', 'Itni-si khushi kaafi hai,', 'Yaadgaar banaane ko har mulaaqaat.'],
+        translation: 'A cup of tea, a rainy evening, and your company are enough.',
+      },
+    ],
+  },
+  {
+    id: 'wishing',
+    label: 'Love wishes',
+    tagline: 'har khushi tumhare naam',
+    tone: 'wish',
+    pieces: [
+      {
+        lines: ['Teri subahon mein ujaala rahe,', 'Teri shaamon mein sukoon rahe,', 'Tere har khwaab ko raasta mile,', 'Tere dil mein khushiyon ka noor rahe.'],
+        translation: 'May your mornings bring light, your evenings bring peace, and your dreams find their way.',
+      },
+      {
+        lines: ['Teri har raah pe phool khilen,', 'Tere har khwaab ko aasmaan mile,', 'Main har mod pe saath rahoon,', 'Tujhe muskurane ke sau bahaane milen.'],
+        translation: 'May your path bloom, your dreams soar, and your days bring you reasons to smile.',
+      },
+    ],
+  },
+  {
+    id: 'majak',
+    label: 'Playful',
+    tagline: 'pyaar wali nok-jhonk',
+    tone: 'roast',
+    pieces: [
+      {
+        lines: ['Dil churaaya toh shikaayat kya karein,', 'Bas chocolate aadhi chhod dena,', 'Ishq mein itna toh lihaaz karein.'],
+        translation: 'You stole my heart; just leave me half the chocolate and we are even.',
+      },
+      {
+        lines: ['Tum “paanch minute” kaho toh ghadi muskuraaye,', 'Main intezaar karoon, dil bahaane banaaye,', 'Tum saamne aao toh waqt thehar jaaye.'],
+        translation: 'You say “five minutes,” time smiles; then you arrive and it stands still.',
+      },
+    ],
+  },
+]
+
 export default function ShayariSection({ recipient, occasion }) {
   const [categoryId, setCategoryId] = useState('romantic')
   const [pieceIndex, setPieceIndex] = useState(0)
   const isValentine = occasion === 'valentine'
+  const categories = isValentine ? VALENTINE_CATEGORIES : shayariCategories
 
-  const category = shayariCategories.find((item) => item.id === categoryId) ?? shayariCategories[0]
-  const getPieces = (item) =>
-    isValentine && item.id === 'wishing' ? valentineWishShayari : item.pieces
-  const activePieces = getPieces(category)
+  const category = categories.find((item) => item.id === categoryId) ?? categories[0]
+  const activePieces = category.pieces
   const piece = activePieces[pieceIndex]
   const MoodIcon = MOOD_ICONS[category.id] ?? Sparkles
 
@@ -31,10 +97,10 @@ export default function ShayariSection({ recipient, occasion }) {
   }
 
   const surprise = () => {
-    const options = shayariCategories.filter((item) => item.id !== category.id)
+    const options = categories.filter((item) => item.id !== category.id)
     const nextCategory = options[Math.floor(Math.random() * options.length)]
     setCategoryId(nextCategory.id)
-    setPieceIndex(Math.floor(Math.random() * getPieces(nextCategory).length))
+    setPieceIndex(Math.floor(Math.random() * nextCategory.pieces.length))
   }
 
   return (
@@ -63,16 +129,17 @@ export default function ShayariSection({ recipient, occasion }) {
         <header className="section-head is-center section-head-light reveal">
           <p className="kicker kicker-rose">
             <span className="kicker-no">{isValentine ? '05' : '04'}</span>
-            Dil department
+            {isValentine ? 'Dil ki shayari' : 'Dil department'}
             <span className="kicker-dot">·</span>
             Overly filmy
           </p>
           <h2 id="shayari-title" className="section-title">
-            Thodi si <em>shayari</em>, thoda sa drama.
+            {isValentine ? <>Thodi si <em>shayari</em>, bahut saara pyaar.</> : <>Thodi si <em>shayari</em>, thoda sa drama.</>}
           </h2>
           <p className="section-intro">
-            Hindi/Hinglish romance, dil se wishes, and thoda sa majak. Read them in your best filmy
-            voice — background music optional, overacting encouraged.
+            {isValentine
+              ? `${recipient} ke liye kuch dil se alfaaz — ishq, dua aur thodi-si shararat ke naam.`
+              : 'Hindi/Hinglish romance, dil se wishes, and thoda sa majak. Read them in your best filmy voice — background music optional, overacting encouraged.'}
           </p>
         </header>
 
@@ -84,7 +151,7 @@ export default function ShayariSection({ recipient, occasion }) {
             <div className="shayari-main-head">
               <span className="shayari-main-kicker">
                 <MoodIcon />
-                Aaj ki shayari
+                {isValentine ? 'Ek chhoti-si love shayari' : 'Aaj ki shayari'}
               </span>
               <span className="shayari-counter">
                 <strong>{String(pieceIndex + 1).padStart(2, '0')}</strong>
@@ -99,20 +166,22 @@ export default function ShayariSection({ recipient, occasion }) {
               aria-atomic="true"
             >
               <span className={`shayari-pill tone-${category.tone}`}>{category.label}</span>
-              <blockquote className="shayari-lines">
+              <blockquote className="shayari-lines" lang={isValentine ? 'hi-Latn' : undefined}>
                 {piece.lines.map((line, index) => (
                   <span key={`${category.id}-${pieceIndex}-${index}`}>{line}</span>
                 ))}
               </blockquote>
               <p className="shayari-translation">
-                <span>Matlab</span>
+                <span>{isValentine ? 'The feeling' : 'Matlab'}</span>
                 {piece.translation}
               </p>
             </div>
 
             <div className="shayari-main-foot">
               <p className="shayari-for">
-                For {recipient}, <em>with love &amp; thoda sa majak.</em>
+                {isValentine
+                  ? <>{recipient} ke liye, <em>poore pyaar ke saath.</em></>
+                  : <>For {recipient}, <em>with love and a little teasing.</em></>}
               </p>
               <div className="shayari-nav">
                 <button
@@ -135,7 +204,7 @@ export default function ShayariSection({ recipient, occasion }) {
             <div className="shayari-console-head">
               <p className="shayari-console-label">
                 <Sparkles />
-                Choose your mood
+                {isValentine ? 'Choose a feeling' : 'Choose your mood'}
               </p>
               <span className="shayari-filmy">
                 Filmy level <strong>100%</strong>
@@ -143,7 +212,7 @@ export default function ShayariSection({ recipient, occasion }) {
             </div>
 
             <div className="shayari-tabs" role="group" aria-label="Choose a shayari mood">
-              {shayariCategories.map((item, index) => {
+              {categories.map((item, index) => {
                 const Icon = MOOD_ICONS[item.id] ?? Sparkles
                 const isActive = item.id === category.id
 
@@ -174,8 +243,8 @@ export default function ShayariSection({ recipient, occasion }) {
                 Surprise me
               </button>
               <p className="shayari-warning">
-                Warning: extremely filmy.
-                <span>Majak only, dil se — promise.</span>
+                {isValentine ? 'Warning: extremely romantic.' : 'Warning: extremely filmy.'}
+                <span>Playful teasing, always with love.</span>
               </p>
             </div>
           </aside>

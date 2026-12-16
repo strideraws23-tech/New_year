@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import BackgroundMusic from './components/BackgroundMusic'
 import Confetti from './components/Confetti'
 import Footer from './components/Footer'
 import FunnySection from './components/FunnySection'
@@ -102,9 +103,11 @@ function App() {
         <Hero recipient={recipient} occasion={occasion} />
         <Marquee occasion={occasion} />
         {occasion === 'valentine' && (
-          <ValentineSection recipient={recipient} sender={sender} onCelebrate={celebrate} />
+          <ValentineSection recipient={recipient} />
         )}
-        <FunnySection occasion={occasion} recipient={recipient} />
+        {occasion === 'valentine' ? null : (
+          <FunnySection occasion={occasion} recipient={recipient} />
+        )}
         <MysterySection recipient={recipient} occasion={occasion} onCelebrate={celebrate} />
         <SpookySection recipient={recipient} occasion={occasion} />
         <ShayariSection recipient={recipient} occasion={occasion} />
@@ -117,6 +120,7 @@ function App() {
       </main>
 
       <Footer recipient={recipient} sender={sender} occasion={occasion} />
+      <BackgroundMusic occasion={occasion} />
 
       {burstId > 0 && <Confetti key={burstId} burstId={burstId} />}
     </div>

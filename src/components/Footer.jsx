@@ -35,12 +35,14 @@ export default function Footer({ recipient, sender, occasion }) {
           One last thing
         </p>
         <h2 className="footer-title">
-          Go make it a year <em>worth remembering.</em>
+          {isValentine
+            ? <>Keep choosing <em>each other.</em></>
+            : <>Go make it a year <em>worth remembering.</em></>}
         </h2>
         <p className="footer-copy">
           {isValentine
-            ? `Happy Valentine’s Day, ${recipient}. Thank you for being the kind of person who deserves a whole website.`
-            : `Merry Christmas and a ridiculously happy New Year, ${recipient}. Thank you for being the kind of person who deserves a whole website.`}
+            ? `Happy Valentine’s Day, ${recipient}. Here’s a little reminder that you deserve a love story full of care, laughter, and the small things.`
+            : `Merry Christmas and a ridiculously happy New Year, ${recipient}. May the season bring you warmth, laughter, and a little magic.`}
         </p>
 
         <div className="footer-actions">

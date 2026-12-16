@@ -45,12 +45,12 @@ export default function WishesSection({ recipient, sender, occasion, onCelebrate
             Legally required mush
           </p>
           <h2 className="section-title">
-            And now… the <em>mushy part.</em>
+            {isValentine ? <>And now… the <em>love letter.</em></> : <>And now… the <em>mushy part.</em></>}
           </h2>
           <p className="section-intro">
-            I warned you there’d be feelings. Start by typing a name and I’ll write them a wish,
-            stay for the letter I’m not even slightly sorry about, and end with a certificate
-            proving you’re stuck with me.
+            {isValentine
+              ? `Write a wish for ${recipient}, read a little letter, and make one promise worth keeping.`
+              : 'I warned you there’d be feelings. Start by typing a name and I’ll write them a wish, stay for the letter I’m not even slightly sorry about, and end with a certificate proving you’re stuck with me.'}
           </p>
         </header>
 
@@ -62,7 +62,7 @@ export default function WishesSection({ recipient, sender, occasion, onCelebrate
           <div className="oracle-head">
             <span className="oracle-label">
               <Star />
-              From the wish jar
+              {isValentine ? 'Little love notes' : 'From the wish jar'}
             </span>
             <span className="oracle-count">
               <strong>{String(quoteIndex + 1).padStart(2, '0')}</strong> /{' '}
@@ -175,11 +175,12 @@ export default function WishesSection({ recipient, sender, occasion, onCelebrate
               Your turn
             </p>
             <h3 className="wish-title">
-              Make a wish, <em>{recipient}.</em>
+              {isValentine ? <>Make a wish for <em>{recipient}.</em></> : <>Make a wish, <em>{recipient}.</em></>}
             </h3>
             <p className="wish-copy">
-              Not the polite one. The big, greedy, slightly ridiculous one. The universe is listening
-              — and I’ll personally make sure it takes notes.
+              {isValentine
+                ? 'Wish for the little things: more laughter, more slow mornings, and a thousand ordinary moments together.'
+                : 'Not the polite one. The big, greedy, slightly ridiculous one. The universe is listening — and I’ll personally make sure it takes notes.'}
             </p>
 
             <button type="button" className="btn btn-gold wish-btn" onClick={makeWish}>
@@ -189,8 +190,9 @@ export default function WishesSection({ recipient, sender, occasion, onCelebrate
 
             {wishesMade > 0 && (
               <p className="wish-confirm" key={wishesMade} role="status">
-                Wish received{wishesMade > 1 ? ' (again)' : ''}. The universe has been notified and
-                {isValentine ? ' will respond within 3–5 business days (or one very romantic plot twist).' : ' will respond within 3–5 business days (or one Christmas miracle).'}
+                {isValentine
+                  ? `Wish noted${wishesMade > 1 ? ' again' : ''}. May it bring you closer to the love you deserve.`
+                  : `Wish received${wishesMade > 1 ? ' (again)' : ''}. The universe has been notified and will respond within 3–5 business days (or one Christmas miracle).`}
               </p>
             )}
 
@@ -218,7 +220,7 @@ export default function WishesSection({ recipient, sender, occasion, onCelebrate
           </aside>
         </div>
 
-        <BestieBond recipient={recipient} sender={sender} onCelebrate={onCelebrate} />
+        <BestieBond recipient={recipient} sender={sender} occasion={occasion} onCelebrate={onCelebrate} />
       </div>
     </section>
   )

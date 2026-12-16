@@ -7,7 +7,7 @@ import {
   suspects,
   wrongAccusations,
 } from '../data'
-import { Check, Close, Folder, Search, Sparkles } from './Icons'
+import { Check, Close, Folder, Heart, Search, Sparkles } from './Icons'
 import Snow from './Snow'
 import { CookiePlate, ElfArt, GingerArt, ReindeerArt } from './SuspectArt'
 
@@ -30,9 +30,25 @@ export default function MysterySection({ recipient, occasion, onCelebrate }) {
     ? suspects.map((suspect) => ({
         ...suspect,
         name: suspect.id === 'dasher' ? 'Rose' : suspect.id === 'pip' ? 'Cupid' : 'Poet',
-        role: suspect.id === 'dasher' ? 'Florist · Bouquet duty' : suspect.id === 'pip' ? 'Matchmaker · Professional smiler' : 'Writer · Snack-adjacent',
-        alibi: suspect.id === 'dasher' ? '“I was arranging flowers all evening. Beautifully, I might add.”' : suspect.id === 'pip' ? '“I never moved. Not one muscle. It’s literally my whole brand.”' : '“I was writing. In private. Under a dramatic amount of candlelight.”',
-        tell: suspect.id === 'dasher' ? 'Carries ribbon but only in tasteful colours.' : suspect.id === 'pip' ? 'Pink thread on both sleeves. Keeps love notes in every pocket.' : 'Has mysterious roses, but no ribbon.',
+        role:
+          suspect.id === 'dasher'
+            ? 'Florist · Keeper of the roses'
+            : suspect.id === 'pip'
+              ? 'Matchmaker · Cupid in disguise'
+              : 'Poet · Collector of love notes',
+        alibi:
+          suspect.id === 'dasher'
+            ? '“I was arranging roses all evening. I take my work very seriously.”'
+            : suspect.id === 'pip'
+              ? '“I was nowhere near the café. I have absolutely no idea about that note.”'
+              : '“I was writing poetry. The candlelight was purely for atmosphere.”',
+        tell:
+          suspect.id === 'dasher'
+            ? 'Carries ribbon, but insists it must match the bouquet.'
+            : suspect.id === 'pip'
+              ? 'Pink thread on both sleeves. Love notes in every pocket.'
+              : 'Has roses, but no ribbon to tie them with.',
+        icon: suspect.id === 'dasher' ? '🌹' : suspect.id === 'pip' ? '💘' : '✍️',
       }))
     : suspects
   const [accused, setAccused] = useState(null)
@@ -69,14 +85,14 @@ export default function MysterySection({ recipient, occasion, onCelebrate }) {
 
       <div className="container">
         <header className="section-head is-center section-head-light reveal">
-          <p className="kicker kicker-lilac">
+          <p className={`kicker ${isValentine ? 'kicker-rose' : 'kicker-lilac'}`}>
             <span className="kicker-no">{isValentine ? '03' : '02'}</span>
-            Mystery department
+            {isValentine ? 'The secret admirer case' : 'Mystery department'}
             <span className="kicker-dot">·</span>
             Slightly suspicious
           </p>
           <h2 className="section-title">
-            {isValentine ? <>A secret admirer is <em>afoot.</em></> : <>A mystery is <em>afoot.</em></>}
+            {isValentine ? <>Who sent this <em>love note?</em></> : <>A mystery is <em>afoot.</em></>}
           </h2>
           <p className="section-intro">
             {isValentine
@@ -106,7 +122,7 @@ export default function MysterySection({ recipient, occasion, onCelebrate }) {
                 <p className="card-kicker">Exhibit A</p>
                 <h3>{isValentine ? 'The scene of the secret.' : 'The scene of the crumb.'}</h3>
               </div>
-              <CookiePlate />
+              {isValentine ? <Heart className="valentine-case-heart" /> : <CookiePlate />}
             </div>
 
             <p className="brief-copy">
@@ -163,7 +179,13 @@ export default function MysterySection({ recipient, occasion, onCelebrate }) {
                   >
                     <span className="suspect-tag">Suspect {suspect.no}</span>
                     <span className="suspect-art">
-                      <Art />
+                      {isValentine ? (
+                        <span className="valentine-suspect-art" aria-hidden="true">
+                          {suspect.icon}
+                        </span>
+                      ) : (
+                        <Art />
+                      )}
                     </span>
                     <span className="suspect-name">{suspect.name}</span>
                     <span className="suspect-role">{suspect.role}</span>
@@ -175,13 +197,13 @@ export default function MysterySection({ recipient, occasion, onCelebrate }) {
                     {wasWrong && (
                       <span className="suspect-stamp stamp-wrong">
                         <Close />
-                        Not them
+                        {isValentine ? 'Not the sender' : 'Not them'}
                       </span>
                     )}
                     {isCaught && (
                       <span className="suspect-stamp stamp-right">
                         <Check />
-                        Booked!
+                        {isValentine ? 'Unmasked!' : 'Booked!'}
                       </span>
                     )}
                     {!solved && !wasWrong && <span className="suspect-cta">Accuse {suspect.name} →</span>}

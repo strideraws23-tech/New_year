@@ -26,12 +26,11 @@ const HOLIDAY_TOC = [
 ]
 
 const VALENTINE_TOC = [
-  { id: 'valentine', no: '01', label: 'Love desk' },
-  { id: 'funny', no: '02', label: 'LOLs' },
-  { id: 'mystery', no: '03', label: 'Mystery' },
-  { id: 'spooky', no: '04', label: 'Mild screams' },
-  { id: 'shayari', no: '05', label: 'Shayari' },
-  { id: 'wish', no: '06', label: 'Warm fuzzies' },
+  { id: 'valentine', no: '01', label: 'Games' },
+  { id: 'mystery', no: '02', label: 'Mystery' },
+  { id: 'spooky', no: '03', label: 'Love notes' },
+  { id: 'shayari', no: '04', label: 'Poems' },
+  { id: 'wish', no: '05', label: 'Love letter' },
 ]
 
 export default function Hero({ recipient, occasion }) {
@@ -85,16 +84,18 @@ export default function Hero({ recipient, occasion }) {
         <div className="hero-copy">
           <p className="hero-eyebrow">
             <Star />
-            A tiny corner of the internet, wrapped just for you
+            {isValentine
+              ? 'A little love story, made just for you'
+              : 'A tiny corner of the internet, wrapped just for you'}
           </p>
 
           {isValentine ? (
             <h1 className="hero-title">
               <span className="hero-line">
-                Happy <em className="hero-em-gold">Valentine&apos;s</em>
+                A <em className="hero-em-gold">Valentine</em>
               </span>
               <span className="hero-line">
-                <span className="hero-amp">&amp;</span> One Big Heart,
+                <span className="hero-amp">love story</span> for
               </span>
               <span className="hero-line">
                 <span className="hero-name">{recipient}.</span>
@@ -116,21 +117,21 @@ export default function Hero({ recipient, occasion }) {
 
           <p className="hero-lede">
             {isValentine
-              ? 'Five rooms. One very sincere heart. A little mystery, plenty of shayari, and — alright, fine — a few genuine feelings. Open the whole dramatic love story.'
+              ? 'A tiny love story made for you: playful games, a secret admirer mystery, love notes, poems, and a letter from someone who adores you.'
               : 'Five rooms. One very sincere wish. A tiny mystery involving stolen cookies, a little shayari, and — alright, fine — a few genuine feelings. Unwrap the whole dramatic mess.'}
           </p>
 
           <div className="hero-actions">
-            <a href="#funny" className="btn btn-gold">
+            <a href={isValentine ? '#valentine' : '#funny'} className="btn btn-gold">
               <Gift />
-              Unwrap the chaos
+              {isValentine ? 'Start our love story' : 'Unwrap the chaos'}
             </a>
             <a href={occasionHref} className="btn btn-ghost">
               {isValentine ? 'Switch to Christmas & New Year' : 'Open Valentine edition'}
               <Heart />
             </a>
             <a href="#wish" className="btn btn-ghost">
-              I’m only here for the mush
+              {isValentine ? 'Read my love letter' : 'I’m only here for the mush'}
               <ArrowDown />
             </a>
           </div>
@@ -151,7 +152,7 @@ export default function Hero({ recipient, occasion }) {
               <Star />
               <span>
                 {isValentine ? (
-                  <>6 rooms<br />1 heart<br /><em>0 excuses</em></>
+                  <>5 moments<br />1 heart<br /><em>all yours</em></>
                 ) : (
                   <>5 rooms<br />1 wish<br /><em>0 coal</em></>
                 )}
